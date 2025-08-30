@@ -1,0 +1,21 @@
+{
+  "dependencies": {
+    "concurrently": "^9.2.1",
+    "wait-on": "^8.0.4"
+  },
+  "scripts": {
+    "vite:build:web": "cd client && pnpm build:web",
+    "vite:build:electron": "cd client && pnpm build:electron",
+    "vite:dev": "cd client && pnpm dev",
+    "web:dev:server": "cd server && pnpm dev",
+    "web:build:server": "cd server && pnpm build",
+    "web:start": "cd server && pnpm start",
+    "web:build": "pnpm vite:build:web && pnpm web:build:server",
+    "web:dev": "concurrently \"pnpm vite:dev\" \"pnpm web:dev:server\"",
+    "electron:dev": "concurrently \"pnpm vite:dev\" \"wait-on http://localhost:5173 && pnpm electron:dev:backend\"",
+    "electron:dev:backend": "cd electron && pnpm dev",
+    "electron:build:backend": "cd electron && pnpm build",
+    "electron:build": "pnpm vite:build:electron && pnpm electron:build:backend"
+  },
+  "packageManager": "pnpm@10.15.0"
+}
